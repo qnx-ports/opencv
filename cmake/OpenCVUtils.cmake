@@ -1764,7 +1764,6 @@ function(ocv_add_test_from_target test_name test_kind the_target)
 
     add_test(NAME "${test_name}"
       COMMAND "${the_target}"
-              "--gtest_output=xml:${the_target}.xml"
               ${ARGN})
 
     set_tests_properties("${test_name}" PROPERTIES

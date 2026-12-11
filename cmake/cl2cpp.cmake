@@ -63,8 +63,10 @@ foreach(cl ${cl_list})
   string(REPLACE "\r" "" lines "${lines}\n")
   string(REPLACE "\t" "  " lines "${lines}")
 
+if(NOT CMAKE_HOST_SYSTEM_NAME STREQUAL "QNX")
   string(REGEX REPLACE "/\\*([^*]/|\\*[^/]|[^*/])*\\*/" ""   lines "${lines}") # multiline comments
   string(REGEX REPLACE "/\\*([^\n])*\\*/"               ""   lines "${lines}") # single-line comments
+endif()
   string(REGEX REPLACE "[ ]*//[^\n]*\n"                 "\n" lines "${lines}") # single-line comments
   string(REGEX REPLACE "\n[ ]*(\n[ ]*)*"                "\n" lines "${lines}") # empty lines & leading whitespace
   string(REGEX REPLACE "^\n"                            ""   lines "${lines}") # leading new line

@@ -21,7 +21,7 @@ typedef HMODULE VulkanHandle;
         (PFN_vkGetInstanceProcAddr)GetProcAddress(handle, "vkGetInstanceProcAddr");
 #endif // _WIN32
 
-#if defined(__linux__)
+#if defined(__linux__) || defined(__QNX__)
 #include <dlfcn.h>
 #include <stdio.h>
 typedef void* VulkanHandle;
@@ -30,7 +30,7 @@ typedef void* VulkanHandle;
 #define FREE_VK_LIBRARY(handle) dlclose(handle)
 #define GET_VK_ENTRY_POINT(handle) \
         (PFN_vkGetInstanceProcAddr)dlsym(handle, "vkGetInstanceProcAddr");
-#endif // __linux__
+#endif // __linux__ || __QNX__
 
 #if defined(__APPLE__)
 #include <dlfcn.h>

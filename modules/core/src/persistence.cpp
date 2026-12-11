@@ -8,6 +8,9 @@
 #include "persistence_base64_encoding.hpp"
 #include <unordered_map>
 #include <iterator>
+#ifdef __QNX__
+#include <charconv>
+#endif
 
 #include <opencv2/core/utils/logger.hpp>
 
@@ -1475,6 +1478,21 @@ void FileStorage::Impl::processSpecialDouble(char *buf, double *value, char **en
 }
 
 double FileStorage::Impl::strtod(char *ptr, char **endptr) {
+#ifdef __QNX__
+    const char* p = ptr;
+    while (*p == ' ' || (*p >= '\t' && *p <= '\r')) ++p;
+    if (*p == '+') ++p;
+    const char* end = p;
+    while ((*end >= '0' && *end <= '9') || *end == '.' || *end == 'e' || *end == 'E' || *end == '+' || *end == '-')
+        ++end;
+    double val = 0.0;
+    auto res = std::from_chars(p, end, val);
+    if (res.ec == std::errc())
+    {
+        if (endptr) *endptr = const_cast<char*>(res.ptr);
+        return val;
+    }
+#endif
     double fval = ::strtod(ptr, endptr);
     if (**endptr == '.') {
         char *dot_pos = *endptr;
